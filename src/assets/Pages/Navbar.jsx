@@ -29,11 +29,6 @@ function Navbar() {
     }
   };
 
-  const [isOpen, setIsOpen] = useState(false);
-
-  const toggleMenu = () => setIsOpen(!isOpen);
-  const closeMenu = () => setIsOpen(false);
-
   return (
     <nav
       className={`navbar navbar-expand-lg bg-body-primary ${scrolled ? "scrolled-nav" : ""}`}
@@ -53,15 +48,14 @@ function Navbar() {
           data-bs-toggle="collapse"
           data-bs-target="#navbarNavAltMarkup"
           aria-controls="navbarNavAltMarkup"
-          onClick={toggleMenu}
-          aria-expanded={isOpen}
+          aria-expanded="false"
           aria-label="Toggle navigation"
         >
           <i className="bi bi-list"></i>
         </button>
 
         <div
-          className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
+          className="collapse navbar-collapse"
           id="navbarNavAltMarkup"
           ref={collapseRef}
         >

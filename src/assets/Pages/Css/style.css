@@ -3,6 +3,11 @@
     margin: 0;
     color: #808080;
     font-family: inter;
+    box-sizing: border-box;
+}
+
+*::before, *::after {
+  box-sizing: border-box;
 }
 
 
@@ -41,6 +46,7 @@ h1 span {
     position: absolute;
     top: 0;
     left: 0;
+    right:0;
     width: 100%;
     padding-top: 1%;
     padding-bottom: 1%;
@@ -51,6 +57,7 @@ h1 span {
     position: fixed;
     top: 0;
     left: 0;
+    right:0;
     width: 100%;
     padding-top: 1%;
     padding-bottom: 1%;
