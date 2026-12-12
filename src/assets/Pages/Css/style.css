@@ -1834,9 +1834,9 @@ h1 span {
     }
 
     .hero{
-        height: auto;
-        padding-top: 35%;
-        padding-bottom: 30%;
+        height: 100dvh;
+        place-items: center;
+        padding-top: 20%;
     }
 
     .hero h1{
