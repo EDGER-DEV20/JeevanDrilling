@@ -1934,6 +1934,7 @@ h1 span {
 
     .view-all-projects-link{
         width: 25%;
+        overflow:hidden;
     }
 
     .projects-details{

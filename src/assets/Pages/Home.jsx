@@ -339,7 +339,7 @@ function Home() {
             <Link
               to="#"
               className="view-all-projects-link"
-              data-aos="fade-left"
+              data-aos="fade-right"
               data-aos-delay="400"
               data-aos-duration="2000"
             >
