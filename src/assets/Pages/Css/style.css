@@ -148,9 +148,7 @@ h1 span {
 .hero {
     background-image: linear-gradient(to right, #011228a9, #011228a9), url(/images/hero.png);
     width: 100%;
-    padding-top: 15%;
-    padding-bottom: 15%;
-    height: auto;
+    height: 100dvh;
     background-position: center;
     background-size: cover;
     display: flex;
