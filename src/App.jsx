@@ -5,6 +5,7 @@ import "aos/dist/aos.css";
 import ReactDOM from "react-dom/client";
 import { Routes, Route } from "react-router";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import Home from "./assets/Pages/Home";
 import About from "./assets/Pages/About";
 import Services from "./assets/Pages/Services";
