@@ -31,7 +31,7 @@ function Navbar() {
 
   return (
     <nav
-      className={`navbar navbar-expand-lg bg-body-primary ${scrolled ? "scrolled-nav" : "navbar"}`}
+      className={`navbar navbar-expand-lg bg-body-primary ${scrolled ? "scrolled-nav" : ""}`}
     >
       <div className="container">
         <Link
