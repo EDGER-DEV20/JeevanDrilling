@@ -61,7 +61,7 @@ function Navbar() {
         </button>
 
         <div
-          className="collapse navbar-collapse"
+          className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
           id="navbarNavAltMarkup"
           ref={collapseRef}
         >
