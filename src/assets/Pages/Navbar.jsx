@@ -76,7 +76,7 @@ function Navbar() {
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
-              onClick={closeNavbar}
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
             >
               About
             </NavLink>
@@ -86,7 +86,7 @@ function Navbar() {
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
-              onClick={closeNavbar}
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
             >
               Services
             </NavLink>
@@ -96,14 +96,18 @@ function Navbar() {
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
-              onClick={closeNavbar}
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
             >
               Contacts
             </NavLink>
           </div>
 
           <div className="navbar-nav ms-auto">
-            <Link to="/contacts" className="h-btn" onClick={closeNavbar}>
+            <Link
+              to="/contacts"
+              className="h-btn"
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
+            >
               Hire Us
             </Link>
           </div>
