@@ -29,6 +29,11 @@ function Navbar() {
     }
   };
 
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+  const closeMenu = () => setIsOpen(false);
+
   return (
     <nav
       className={`navbar navbar-expand-lg bg-body-primary ${scrolled ? "scrolled-nav" : ""}`}
@@ -48,7 +53,8 @@ function Navbar() {
           data-bs-toggle="collapse"
           data-bs-target="#navbarNavAltMarkup"
           aria-controls="navbarNavAltMarkup"
-          aria-expanded="false"
+          onClick={toggleMenu}
+          aria-expanded={isOpen}
           aria-label="Toggle navigation"
         >
           <i className="bi bi-list"></i>
@@ -66,7 +72,7 @@ function Navbar() {
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
-              onClick={closeNavbar}
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
             >
               Home
             </NavLink>
