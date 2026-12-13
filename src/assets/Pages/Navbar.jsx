@@ -6,16 +6,30 @@ import Collapse from "bootstrap/js/dist/collapse";
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const collapseRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    const navbar = collapseRef.current;
+
+    // Handle navbar scroll
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
 
+    // Handle navbar open and close
+    const handleShow = () => setIsOpen(true);
+    const handleHide = () => setIsOpen(false);
+
     window.addEventListener("scroll", handleScroll);
+
+    navbar.addEventListener("show.bs.collapse", handleShow);
+    navbar.addEventListener("hide.bs.collapse", handleHide);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+
+      navbar.removeEventListener("show.bs.collapse", handleShow);
+      navbar.removeEventListener("hide.bs.collapse", handleHide);
     };
   }, []);
 
@@ -45,13 +59,23 @@ function Navbar() {
         <button
           className="navbar-toggler"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNavAltMarkup"
           aria-controls="navbarNavAltMarkup"
-          aria-expanded="false"
+          aria-expanded={
+            collapseRef.current?.classList.contains("show") || false
+          }
           aria-label="Toggle navigation"
+          onClick={() => {
+            const bsCollapse = Collapse.getOrCreateInstance(
+              collapseRef.current,
+              {
+                toggle: false,
+              },
+            );
+
+            bsCollapse.toggle();
+          }}
         >
-          <i className="bi bi-list"></i>
+          <i className={`bi ${isOpen ? "bi-x-lg" : "bi-list"}`}></i>
         </button>
 
         <div
